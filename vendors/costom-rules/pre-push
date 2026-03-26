@@ -1,0 +1,32 @@
+#!/usr/bin/env sh
+# .husky/pre-push
+# Hook de Git que se ejecuta justo antes de hacer push al repositorio remoto.
+# Lanza ESLint sobre package.json y package-lock.json para garantizar que
+# no se empujan versiones .dev.<número> ni URLs de localhost.
+
+. "$(dirname -- "$0")/_/husky.sh"
+
+echo "🔍 [pre-push] Validando versiones en package.json y package-lock.json..."
+
+# Ejecutamos ESLint solo sobre los dos archivos relevantes.
+# --no-eslintrc evita que otras configs sobreescriban las nuestras si se pasa explícitamente.
+# Usamos la config del proyecto (o la librería si se expone como paquete).
+
+npx eslint \
+  --rulesdir node_modules/@your-org/versioning/lib/rules \
+  --parser jsonc-eslint-parser \
+  package.json package-lock.json
+
+EXIT_CODE=$?
+
+if [ $EXIT_CODE -ne 0 ]; then
+  echo ""
+  echo "❌ [pre-push] ESLint ha encontrado errores de versioning."
+  echo "   Corrige los errores indicados antes de volver a hacer push."
+  echo "   Consulta la documentación en: docs/eslint-rules/"
+  echo ""
+  exit 1
+fi
+
+echo "✅ [pre-push] Validación de versiones superada. Continuando con el push..."
+exit 0

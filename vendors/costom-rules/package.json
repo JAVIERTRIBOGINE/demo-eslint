@@ -1,0 +1,31 @@
+{
+  "name": "@your-org/eslint-plugin-versioning",
+  "version": "1.0.0",
+  "description": "ESLint plugin con reglas corporativas para validación de versiones en package.json y package-lock.json",
+  "main": "lib/index.js",
+  "files": [
+    "lib/"
+  ],
+  "scripts": {
+    "test": "node tests/rules.test.js",
+    "lint:self": "eslint lib/ tests/"
+  },
+  "keywords": [
+    "eslint",
+    "eslint-plugin",
+    "versioning",
+    "verdaccio",
+    "package-lock"
+  ],
+  "peerDependencies": {
+    "eslint": ">=7.0.0",
+    "jsonc-eslint-parser": ">=2.0.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.0.0",
+    "jsonc-eslint-parser": "^2.4.0"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

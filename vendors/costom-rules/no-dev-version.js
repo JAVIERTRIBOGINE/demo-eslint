@@ -79,7 +79,7 @@ module.exports = {
      *   "^1.0.0.dev.123456" (con range prefix)
      *   "~2.0.0.dev.9999"
      */
-    const DEV_VERSION_PATTERN = /\.dev\.\d+/;
+    const DEV_VERSION_PATTERN = /\.dev\.?\d+/;
 
     return {
       // El parser jsonc-eslint-parser expone el AST del JSON
